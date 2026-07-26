@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/cgebs/execution-block.schema.json",
+  "title": "CGEBS Execution Block",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "block_id",
+    "identity",
+    "execution",
+    "constraints",
+    "friction",
+    "output",
+    "review"
+  ],
+  "$defs": {
+    "nonEmptyText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000,
+      "pattern": "\\S"
+    },
+    "stringList": {
+      "type": "array",
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20000,
+        "pattern": "\\S"
+      }
+    }
+  },
+  "properties": {
+    "block_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "\\S"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["block_name", "mission", "strategic_role", "priority_level"],
+      "properties": {
+        "block_name": { "$ref": "#/$defs/nonEmptyText" },
+        "mission": { "$ref": "#/$defs/nonEmptyText" },
+        "strategic_role": { "$ref": "#/$defs/nonEmptyText" },
+        "priority_level": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "objective",
+        "next_action",
+        "proof_required",
+        "stop_condition",
+        "time_box_minutes"
+      ],
+      "properties": {
+        "objective": { "$ref": "#/$defs/nonEmptyText" },
+        "next_action": { "$ref": "#/$defs/nonEmptyText" },
+        "proof_required": { "$ref": "#/$defs/nonEmptyText" },
+        "stop_condition": { "$ref": "#/$defs/nonEmptyText" },
+        "time_box_minutes": { "type": "integer", "minimum": 1, "maximum": 1440 }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ignore", "anti_patterns", "max_branching", "allowed_scope"],
+      "properties": {
+        "ignore": { "$ref": "#/$defs/stringList" },
+        "anti_patterns": { "$ref": "#/$defs/stringList" },
+        "max_branching": { "const": 1 },
+        "allowed_scope": { "$ref": "#/$defs/nonEmptyText" }
+      }
+    },
+    "friction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "soft_blockers",
+        "hard_blockers",
+        "fallback_action",
+        "collapse_after_minutes"
+      ],
+      "properties": {
+        "soft_blockers": { "$ref": "#/$defs/stringList" },
+        "hard_blockers": { "$ref": "#/$defs/stringList" },
+        "fallback_action": { "$ref": "#/$defs/nonEmptyText" },
+        "collapse_after_minutes": { "type": "integer", "minimum": 1, "maximum": 1440 }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deliverable", "success_metric", "minimum_viable_output"],
+      "properties": {
+        "deliverable": { "$ref": "#/$defs/nonEmptyText" },
+        "success_metric": { "$ref": "#/$defs/nonEmptyText" },
+        "minimum_viable_output": { "$ref": "#/$defs/nonEmptyText" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["main_learning", "next_run", "resume_point"],
+      "properties": {
+        "main_learning": { "type": "string", "maxLength": 20000 },
+        "next_run": { "type": "string", "maxLength": 20000 },
+        "resume_point": { "type": "string", "maxLength": 20000 }
+      }
+    }
+  }
+}

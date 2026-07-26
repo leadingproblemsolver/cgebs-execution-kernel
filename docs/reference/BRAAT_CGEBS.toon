@@ -1,0 +1,199 @@
+toon_version: 1
+document:
+  title: "BRAAT Constraint-Governed Execution Block Schema (CGEBS)"
+  purpose: "Encapsulate the full BRAAT execution schema plus the JSON-surgical-precision extension into a single operational .toon specification."
+  operating_principles:
+    - "One active execution thread."
+    - "Output proof is mandatory."
+    - "Hard anti-overarchitecture rule."
+    - "Friction collapses small blockers instead of expanding them."
+    - "Time-boxed runs only."
+    - "Review before switching."
+  context:
+    build_phase: "before completing the first Sprint"
+    user_interaction_during_build: "none"
+    immediate_user_interface: "none"
+    long_term_target: "private, reproducible cognitive layer with citations, self-critiques, and auto-tuning"
+    deployment_requirement: "system produces value only after ingestion + orchestration are live"
+    technical_stack_mentions:
+      - "Kubernetes"
+      - "pgvector"
+      - "Neo4j"
+      - "Feast"
+      - "Redpanda"
+      - "gRPC"
+      - "vLLM"
+      - "BGE-M3"
+      - "LightRAG"
+      - "OpenTelemetry"
+    api_key_integration: "OPENAI_API_KEY"
+
+blocks:
+  universal_block_schema:
+    A_identity_layer:
+      description: "Defines what the block is."
+      fields:
+        block_name: ""
+        mission: ""
+        strategic_role: ""
+        priority_level: ""
+      example:
+        block_name: "Execution OS MVP"
+        mission: "Create working run card"
+        strategic_role: "core compounding infrastructure"
+        priority_level: 1
+
+    B_execution_layer:
+      description: "Defines what actually happens."
+      fields:
+        objective: ""
+        next_action: ""
+        proof_required: ""
+        stop_condition: ""
+        time_box: ""
+      note: "This is the operational core."
+
+    C_constraint_layer:
+      description: "Defines what is NOT allowed."
+      fields:
+        ignore: []
+        anti_patterns: []
+        max_branching: ""
+        allowed_scope: ""
+      example:
+        ignore:
+          - "polishing"
+          - "redesigning architecture"
+          - "adding prediction systems"
+        anti_patterns:
+          - "overthinking"
+          - "tool hopping"
+          - "infinite setup"
+      emphasis: "Extremely important for this profile."
+
+    D_friction_layer:
+      description: "Defines how interruptions are handled."
+      fields:
+        soft_blockers: []
+        hard_blockers: []
+        fallback_action: ""
+        collapse_rule: ""
+      example:
+        collapse_rule:
+          if_stalled_15_min:
+            reduce_scope: true
+
+    E_output_layer:
+      description: "Defines measurable proof."
+      fields:
+        deliverable: ""
+        success_metric: ""
+        minimum_viable_output: ""
+      example:
+        deliverable: "working sidebar component"
+        success_metric: "renders + stores state"
+        minimum_viable_output: "CLI mockup accepted"
+
+    F_review_layer:
+      description: "Defines learning and continuity."
+      fields:
+        time_wasted: ""
+        main_blocker: ""
+        main_learning: ""
+        next_run: ""
+        resume_point: ""
+      purpose: "Prevents cognitive reset tomorrow."
+
+  elite_insight:
+    core_problem: "The biggest issue is not 'what should I do?'"
+    actual_problem: "What constraints preserve execution quality while preventing negative compounding?"
+    implication: "The constraint layer is central."
+
+  true_block_operating_model:
+    questions_every_block_must_answer:
+      - "Why does this exist? (strategic role)"
+      - "What are we doing NOW? (next action)"
+      - "What counts as success? (proof)"
+      - "What is forbidden? (anti-patterns)"
+      - "What happens if friction appears? (collapse/fallback)"
+      - "When do we stop? (stop condition)"
+      - "What carries forward? (next run)"
+
+  most_important_non_negotiables:
+    - "One active execution thread"
+    - "No parallel deep execution"
+    - "Output proof mandatory"
+    - "No mental progress counted as progress"
+    - "Hard anti-overarchitecture rule"
+    - "No expanding systems unless the current layer works, is tested, and produced leverage"
+    - "Friction collapse: small blockers cannot consume whole sessions"
+    - "Time-boxed runs: no endless drift"
+    - "Review before switching"
+    - "Never switch cold"
+
+  block_structure:
+    pattern: "Block -> Sub-block A | Sub-block B | Sub-block C"
+    sub_blocks:
+      A_direct_execution:
+        time: "mins"
+      B_support_setup_asset_creation:
+        time: "mins"
+      C_evaluation_prediction_distribution:
+        time: "mins"
+
+  json_surgical_precision_extension:
+    source_intent: "Build the JSON version file-by-file with surgical precision."
+    working_assumptions:
+      - "User interacts with nothing during the build."
+      - "Zero interface."
+      - "They learn how to assemble infrastructure, not use AI."
+      - "Immediate impact is none until Phase 5 orchestration is live and documents are ingested."
+      - "The system becomes useful only after deployment."
+    blunt_breakdown:
+      user_interaction: "Terminal commands, config files, Docker logs. No chat UI. No dashboard. No query box."
+      user_learning: "Kubernetes, pgvector, Neo4j, Feast, Redpanda, gRPC, vLLM, BGE-M3, LightRAG, OpenTelemetry."
+      immediate_impact: "None"
+      long_term_impact: "Private, reproducible cognitive layer with citations, self-critiques, and auto-tuning."
+      hidden_cost: "Requires a corpus of documents; without data, it is a zero-impact exercise."
+      bottom_line: "Toolchain for builders, not an application for users."
+
+    json_precision_claim:
+      claim: "The pipeline as designed cannot interpret JSON with surgical precision."
+      gap_summary:
+        - "Nested objects: not supported"
+        - "Arrays of objects: not supported"
+        - "Key-value pairs: partial only"
+        - "Data types: lost"
+        - "Schema validation: absent"
+        - "Path-based retrieval: absent"
+
+    insertion_effects_when_json_is_added:
+      - "Pipeline reads JSON as raw text"
+      - "Semantic chunker splits at paragraph boundaries"
+      - "Chunks become arbitrary string slices"
+      - "Embedding model treats JSON as natural language"
+      - "Graph extraction fails"
+      - "Retrieval returns nonsense"
+
+    missing_components_for_surgical_json_precision:
+      json_pipeline:
+        parser:
+          tool: "jq + simdjson"
+          output: "flattened key-paths with values"
+        schema_registry: ""
+        json_schema_validation: ""
+        path_indexing: ""
+        jsonb_storage: ""
+        exact_path_querying: ""
+        semantic_fallback: ""
+        hybrid_retrieval: ""
+
+  build_intent_and_first_file_direction:
+    intent: "Build this out (JSON version), file by file, with surgical precision."
+    requested_method:
+      - "Create the file tree through a one-line CLI command."
+      - "Fill out files with scaffolds and comments where possible."
+      - "Maximise technical exposure and inelastic operational expertise."
+      - "Integrate OPENAI_API_KEY where most relevant."
+    next_step: "Proceed with the first file."
+

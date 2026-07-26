@@ -1,0 +1,16 @@
+{
+  "project": {
+    "name": "CGEBS",
+    "enabled": true
+  },
+  "services": [
+    {
+      "name": "api",
+      "retries": {
+        "max": 3,
+        "backoff_seconds": 1.5
+      }
+    }
+  ],
+  "nullable": null
+}

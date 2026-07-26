@@ -1,0 +1,52 @@
+{
+  "block_id": "execution-os-mvp",
+  "identity": {
+    "block_name": "Execution OS MVP",
+    "mission": "Prove one complete constrained execution lifecycle",
+    "strategic_role": "Core execution continuity infrastructure",
+    "priority_level": 1
+  },
+  "execution": {
+    "objective": "Validate, activate, complete and review one durable block",
+    "next_action": "Run the installable CLI against this fixture",
+    "proof_required": "Tests pass and lifecycle events are queryable",
+    "stop_condition": "Stop once proof and a continuation point are persisted",
+    "time_box_minutes": 45
+  },
+  "constraints": {
+    "ignore": [
+      "UI polish",
+      "distributed deployment",
+      "prediction systems"
+    ],
+    "anti_patterns": [
+      "parallel deep execution",
+      "tool hopping",
+      "infinite setup"
+    ],
+    "max_branching": 1,
+    "allowed_scope": "CLI, SQLite lifecycle, exact JSON indexing and tests"
+  },
+  "friction": {
+    "soft_blockers": [
+      "missing fixture",
+      "unclear local path"
+    ],
+    "hard_blockers": [
+      "state corruption",
+      "unreproducible proof"
+    ],
+    "fallback_action": "Reduce to the smallest reproducible path and record the gap",
+    "collapse_after_minutes": 15
+  },
+  "output": {
+    "deliverable": "Installable CGEBS kernel",
+    "success_metric": "All tests and smoke proof pass",
+    "minimum_viable_output": "One block reaches reviewed state"
+  },
+  "review": {
+    "main_learning": "",
+    "next_run": "",
+    "resume_point": ""
+  }
+}
